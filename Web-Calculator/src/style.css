@@ -18,6 +18,11 @@ body {
     padding: 20px;
 }
 
+p{
+color: #e1b30c;
+font-weight: 900;
+text-align: center;
+}
 .display-container {
     display: flex;
     align-items: stretch;
