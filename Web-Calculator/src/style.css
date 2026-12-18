@@ -28,6 +28,13 @@ text-align: center;
     align-items: stretch;
     margin-bottom: 10px;
 }
+a {
+    text-decoration: none;
+    color: #f7031b;
+    font-weight: 900;
+    text-align: center;
+}
+
 
 .display {
     flex: 1;
