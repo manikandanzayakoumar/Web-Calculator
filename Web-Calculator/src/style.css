@@ -26,7 +26,8 @@ body {
 
 .display {
     flex: 1;
-    background-color: #232323;
+    /* background-color: #232323; */
+    background-color: grey;
     color: #fff;
     align-items: center;
     font-size: clamp(0.9rem, 3vw, 1.5rem);
