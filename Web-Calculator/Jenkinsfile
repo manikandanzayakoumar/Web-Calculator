@@ -12,20 +12,31 @@ pipeline {
         }
 
         stage('Test Application') {
-            steps {
-                echo 'Checking application files'
+    steps {
+        echo 'Checking application files'
 
-                sh '''
-    test -f index.html
-    test -f Dockerfile
-    test -f src/web-calculator.html
-    test -f src/script.js
-    test -f src/style.css
+        sh '''
+            test -f Web-Calculator/index.html
+            test -f Web-Calculator/Dockerfile
+            test -f Web-Calculator/src/web-calculator.html
+            test -f Web-Calculator/src/script.js
+            test -f Web-Calculator/src/style.css
 
-    echo "All required files found!"
-'''
-            }
-        }
+            echo "All required files found!"
+        '''
+    }
+}
+
+stage('Build Docker Image') {
+    steps {
+        echo 'Building Calculator Docker image'
+
+        sh '''
+            docker build -t calculator-app:${BUILD_NUMBER} Web-Calculator
+            docker tag calculator-app:${BUILD_NUMBER} calculator-app:latest
+        '''
+    }
+}
 
         stage('Build Docker Image') {
             steps {
