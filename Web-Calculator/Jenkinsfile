@@ -37,6 +37,24 @@ pipeline {
                 '''
             }
         }
+
+        stage('Deploy Docker Container') {
+            steps {
+                echo 'Deploying Calculator application'
+
+                sh '''
+                    docker image inspect calculator-app:${BUILD_NUMBER}
+
+                    docker rm -f calculator-container || true
+
+                    docker run -d \
+                        --restart unless-stopped \
+                        --name calculator-container \
+                        -p 8080:80 \
+                        calculator-app:${BUILD_NUMBER}
+                '''
+            }
+        }
     }
 
     post {
