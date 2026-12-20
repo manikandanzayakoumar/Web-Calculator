@@ -16,14 +16,14 @@ pipeline {
                 echo 'Checking application files'
 
                 sh '''
-                    test -f index.html
-                    test -f Dockerfile
-                    test -f src/web-calculator.html
-                    test -f src/script.js
-                    test -f src/style.css
+    test -f index.html
+    test -f Dockerfile
+    test -f src/web-calculator.html
+    test -f src/script.js
+    test -f src/style.css
 
-                    echo "All required files found!"
-                '''
+    echo "All required files found!"
+'''
             }
         }
 
